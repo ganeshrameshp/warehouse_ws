@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="warehouse_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="materials.xacro"/>
+  <xacro:include filename="ware.xacro"/>
+  <xacro:include filename="ware.gazebo"/>
+  <xacro:include filename="ware.ros2control"/>
+
+</robot>

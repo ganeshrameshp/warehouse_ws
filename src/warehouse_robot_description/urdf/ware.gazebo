@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<robot name="ware" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:property name="body_color" value="Gazebo/Silver" />
+
+<!-- ================= BASE ================= -->
+<gazebo reference="base_link">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+  <gravity>true</gravity>
+</gazebo>
+
+<!-- ================= WHEELS ================= -->
+<gazebo reference="right_wheel_link_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="left_wheel_link_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<!-- ================= BODY PARTS ================= -->
+<gazebo reference="plate_link_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<gazebo reference="cam_link_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+</gazebo>
+
+<!-- ================= LIDAR ================= -->
+<gazebo reference="lidar_link_1">
+  <material>${body_color}</material>
+  <mu1>0.2</mu1>
+  <mu2>0.2</mu2>
+  <self_collide>false</self_collide>
+
+  <sensor type="ray" name="velodyne">
+    <visualize>true</visualize>
+    <update_rate>10</update_rate>
+
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>180</samples>
+          <min_angle>-3.14</min_angle>
+          <max_angle>3.14</max_angle>
+        </horizontal>
+
+        <vertical>
+          <samples>16</samples>
+          <min_angle>-0.26</min_angle>
+          <max_angle>0.26</max_angle>
+        </vertical>
+      </scan>
+
+      <range>
+        <min>0.3</min>
+        <max>20.0</max>
+      </range>
+    </ray>
+
+    <plugin name="gazebo_ros_velodyne"
+            filename="libgazebo_ros_ray_sensor.so">
+      <ros>
+        <remapping>~/out:=/velodyne_points</remapping>
+      </ros>
+      <frame_name>lidar_link_1</frame_name>
+      <output_type>sensor_msgs/PointCloud2</output_type>
+    </plugin>
+
+  </sensor>
+</gazebo>
+
+<!-- ================= ROS2 CONTROL ================= -->
+<gazebo>
+  <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so"/>
+</gazebo>
+
+</robot>
